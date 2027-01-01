@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283B68">
+  <title>ICHARA CONNECTÉ — Web Edition</title>
+  <style>
+    :root {
+      --navy:#283B68; --pink:#E653A0; --pink-soft:#FFF1F8;
+      --pink-mid:#F8B8D9; --blue:#4387E8; --blue-soft:#EAF3FF;
+      --ink:#263653; --muted:#71809A; --white:#fff;
+      font-family:Inter,"Segoe UI",Arial,sans-serif; color:var(--ink);
+      background:#F7F8FC; font-synthesis:none;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 0%,#FCE4F1 0,transparent 34%),linear-gradient(135deg,#FFF8FC,#F2F6FF 70%)}
+    header{background:var(--navy);color:#fff;padding:18px clamp(18px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--pink),var(--pink-mid));display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;box-shadow:0 5px 16px #E653A044}
+    h1{font-size:20px;letter-spacing:.04em;margin:0}
+    .subtitle{font-size:12px;color:#E8D9E5;margin-top:4px}
+    .status{font-size:12px;color:#E8F8F0;background:#354A75;border:1px solid #66799D;padding:8px 12px;border-radius:99px}
+    main{max-width:1160px;margin:32px auto;padding:0 20px 40px}
+    .intro{margin-bottom:22px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--pink);font-weight:800}
+    .intro h2{font-size:clamp(25px,4vw,36px);margin:8px 0;color:var(--navy)}
+    .intro p{color:var(--muted);max-width:740px;line-height:1.6;margin:0}
+    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:20px}
+    .card{background:#fff;border:1px solid #F0DCE8;border-radius:22px;box-shadow:0 12px 34px #283B6810;overflow:hidden}
+    .card-head{padding:20px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .card h3{margin:0;font-size:17px;color:var(--navy)}.muted{color:var(--muted);font-size:13px}
+    .camera-wrap{margin:0 20px 18px;aspect-ratio:16/10;background:var(--navy);border-radius:16px;overflow:hidden;position:relative;display:grid;place-items:center}
+    .camera-wrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+    .camera-placeholder{color:#DCE5F4;text-align:center;padding:20px}
+    .camera-placeholder strong{display:block;margin:10px 0 5px;color:white}.camera-placeholder span{font-size:12px}
+    .camera-badge{position:absolute;left:12px;top:12px;background:#283B68E8;color:white;border:1px solid #8292B3;padding:6px 10px;border-radius:99px;font-size:11px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 20px}
+    .btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:13px;transition:.15s}
+    .btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#2F70CE}
+    .btn-pink{background:var(--pink);color:#fff}.btn-pink:hover{background:#CC3988}
+    .btn-secondary{background:var(--blue-soft);color:var(--navy)}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .result{margin:0 20px 20px;padding:16px 18px;border-radius:16px;background:var(--pink-soft);border:1px solid #F3C9DF}
+    .result small{display:block;color:#94617F;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+    .result strong{display:block;color:var(--navy);font-size:21px;margin-top:5px}
+    .result p{margin:6px 0 0;color:#B83F82;font-size:14px}
+    .side{padding:20px}.side h3{margin:0 0 6px}.side p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+    .feature{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #F3E8EF}.feature:last-child{border:0}
+    .feature-icon{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:var(--blue-soft);display:grid;place-items:center;color:var(--blue);font-size:17px}
+    .feature b{font-size:13px;color:var(--navy)}.feature small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+    .voice{margin-top:20px;padding:20px}.voice-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .voice-output{margin-top:14px;min-height:72px;background:#FFF8FC;border:1px solid #F2D8E7;border-radius:13px;padding:14px;color:#53647E;font-size:14px;line-height:1.5;white-space:pre-wrap}
+    .notice{margin-top:16px;padding:13px 15px;background:#FFF8E8;border:1px solid #F5E4B8;border-radius:13px;color:#80611C;font-size:12px;line-height:1.5}
+    footer{text-align:center;color:#8A96A9;font-size:12px;padding:22px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:2}.camera-wrap{aspect-ratio:4/3}header{padding:16px 20px}.voice-top{align-items:flex-start}}
+    .history-list{margin-top:14px;max-height:300px;overflow:auto;border:1px solid #F2D8E7;border-radius:13px;background:#FFF8FC;padding:12px 14px}
+    .history-list p{margin:5px 0 10px;overflow-wrap:anywhere}.history-list small{font-size:11px;color:var(--muted)}
+    .history-entry{padding:10px 0;border-bottom:1px solid #F3E8EF}.history-entry:last-child{border-bottom:0}
+    .history-entry p{margin-bottom:0}.history-status{margin-top:12px}
+    .btn:focus-visible{outline:3px solid var(--pink-mid);outline-offset:3px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">I</div><div><h1>ICHARA CONNECTÉ</h1><div class="subtitle">WEB EDITION · Communication accessible</div></div></div>
+  <div class="status" id="serverStatus">● Chargement des modèles…</div>
+</header>
+<main>
+  <section class="intro">
+    <div class="eyebrow">Bienvenue sur votre espace de communication</div>
+    <h2>La communication, sans barrière.</h2>
+    <p>Utilisez les gestes pour transmettre un message vocal. Parlez dans le microphone pour afficher une transcription française, si votre navigateur le permet. Ce prototype reconnaît actuellement 10 des 15 gestes initialement prévus.</p>
+  </section>
+  <div class="layout">
+    <section class="card">
+      <div class="card-head"><div><h3>Reconnaissance gestuelle</h3><div class="muted">Caméra · MediaPipe · KNN</div></div><div class="muted" id="cameraStatus">Caméra inactive</div></div>
+      <div class="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="camera-placeholder" id="placeholder"><div style="font-size:34px">✋</div><strong>Votre caméra apparaîtra ici</strong><span>Autorisez l'accès à la caméra pour commencer.</span></div>
+        <div class="camera-badge" id="cameraBadge">EN ATTENTE</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="startCamera" disabled>Activer la caméra</button>
+        <button class="btn btn-secondary" id="stopCamera" disabled>Arrêter</button>
+        <button class="btn btn-pink" id="speakButton" disabled>🔊 Répéter le message</button>
+      </div>
+      <div class="result"><small>Geste reconnu</small><strong id="gestureLabel" aria-live="polite">En attente…</strong><p id="gestureMessage">Le message associé apparaîtra ici.</p></div>
+    </section>
+    <aside class="card side">
+      <h3>Comment ça marche ?</h3>
+      <p>Le navigateur détecte la main, extrait les 42 caractéristiques et interroge le modèle KNN sans serveur Python.</p>
+      <div class="feature"><div class="feature-icon">📷</div><div><b>1. Capture vidéo</b><small>La caméra est activée avec votre autorisation.</small></div></div>
+      <div class="feature"><div class="feature-icon">🖐️</div><div><b>2. Détection de la main</b><small>MediaPipe repère les 21 points de la main.</small></div></div>
+      <div class="feature"><div class="feature-icon">🧠</div><div><b>3. Classification KNN</b><small>Le modèle identifie le geste parmi les classes A à J.</small></div></div>
+      <div class="feature"><div class="feature-icon">🔊</div><div><b>4. Synthèse vocale</b><small>Le navigateur prononce le message reconnu.</small></div></div>
+      <div class="notice"><b>Confidentialité :</b> les images de la caméra sont analysées directement sur votre appareil ; cette application ne les transmet pas à un serveur.</div>
+    </aside>
+  </div>
+  <section class="card voice">
+    <div class="voice-top">
+      <div><h3>Communication vocale</h3><div class="muted">Reconnaissance vocale française · selon navigateur</div></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap">
+        <button class="btn btn-pink" id="startMic">🎙️ Activer le microphone</button>
+        <button class="btn btn-secondary" id="stopMic" disabled>Arrêter</button>
+      </div>
+    </div>
+    <div class="muted" id="micStatus" style="margin-top:12px">Microphone inactif</div>
+    <div class="voice-output" id="voiceOutput" aria-live="polite">Votre transcription apparaîtra ici. Autorisez l'accès au microphone pour commencer.</div>
+    <div class="notice"><b>Confidentialité :</b> la reconnaissance vocale peut transmettre l’audio au service de votre navigateur. Elle n’est pas garantie hors ligne.</div>
+  </section>
+  <section class="card voice">
+    <div class="voice-top">
+      <div><h3>Historique des messages</h3><div class="muted">Stocké dans ce navigateur uniquement</div></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap">
+        <button class="btn btn-secondary" id="exportHistory">Exporter CSV</button>
+        <button class="btn btn-secondary" id="clearHistory">Effacer</button>
+      </div>
+    </div>
+    <div class="history-list" id="historyList"></div>
+    <div class="muted history-status" id="historyStatus" role="status"></div>
+    <div class="notice">L’historique est lié à ce navigateur, pas à un compte. Un autre utilisateur du même navigateur peut le consulter. Effacez-le si nécessaire.</div>
+  </section>
+</main>
+<footer>ICHARA CONNECTÉ · Web Edition · Prototype web · 10 gestes</footer>
+<script type="module">
+/* ICHARA CONNECTÉ — version statique. Aucun FastAPI ni serveur de prédiction. */
+const $ = id => document.getElementById(id);
+const video = $('video'), placeholder = $('placeholder'), serverStatus = $('serverStatus');
+const cameraStatus = $('cameraStatus'), cameraBadge = $('cameraBadge');
+const gestureLabel = $('gestureLabel'), gestureMessage = $('gestureMessage');
+const startCameraButton = $('startCamera'), stopCameraButton = $('stopCamera'), speakButton = $('speakButton');
+
+const GESTURES = {
+  geste_A: ['Main ouverte', 'Bonjour'],
+  geste_B: ['Poing fermé', "Arrêtez, s’il vous plaît"],
+  geste_C: ['Deux doigts', 'Merci'],
+  geste_D: ['Pouce levé', "Oui, je suis d’accord"],
+  geste_E: ['Pouce baissé', 'Non'],
+  geste_F: ['Index levé', "J’ai une question"],
+  geste_G: ['Trois doigts', "J’ai besoin d’aide"],
+  geste_H: ['Signe OK', 'Tout va bien'],
+  geste_I: ['Index et auriculaire', 'Je voudrais communiquer'],
+  geste_J: ['Doigts croisés', 'Au revoir']
+};
+const BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
+const STABLE_MS = 900;
+const canvas = document.createElement('canvas');
+canvas.width = 640;
+canvas.height = 480;
+const ctx = canvas.getContext('2d');
+
+let model = null, detector = null, cameraStream = null, cameraTimer = null;
+let cameraStarting = false, cameraRun = 0, lastTimestamp = 0;
+let candidate = '', candidateSince = 0, announced = '', latestMessage = '';
+
+function validateModel(data) {
+  if (!data || data.k !== 3 || !Array.isArray(data.X) || !Array.isArray(data.y) ||
+      data.X.length !== 208 || data.y.length !== data.X.length ||
+      !data.X.every(row => Array.isArray(row) && row.length === 42 && row.every(Number.isFinite)) ||
+      !data.y.every(label => Object.hasOwn(GESTURES, label)) ||
+      new Set(data.y).size !== 10) {
+    throw new Error('Le modèle JSON ne correspond pas au KNN attendu (208 × 42, 10 classes, k=3).');
+  }
+  return data;
+}
+
+// 21 points, poignet comme origine, échelle poignet -> base du majeur.
+// Même expression, même ordre de coordonnées, dimensions 640 × 480 comme app.py.
+function extractFeatures(hand, width, height) {
+  if (!Array.isArray(hand) || hand.length !== 21) return null;
+  const wrist = hand[0], middleBase = hand[9];
+  const scale = Math.hypot((middleBase.x - wrist.x) * width, (middleBase.y - wrist.y) * height);
+  if (!Number.isFinite(scale) || scale <= 1e-6) return null;
+  const features = hand.flatMap(point => [
+    (point.x - wrist.x) * width / scale,
+    (point.y - wrist.y) * height / scale
+  ]);
+  return features.every(Number.isFinite) ? features : null;
+}
+
+function predictKNN(features, trained) {
+  // Distance euclidienne au carré : même classement que la distance euclidienne.
+  const neighbors = trained.X.map((row, index) => ({
+    index, label: trained.y[index],
+    distance: row.reduce((sum, x, i) => sum + (x - features[i]) ** 2, 0)
+  })).sort((a,b) => a.distance - b.distance || a.index - b.index).slice(0, trained.k);
+  // Vote uniforme ; à égalité choisit la première classe A...J, comme l'ordre des classes sklearn.
+  const counts = {};
+  for (const n of neighbors) counts[n.label] = (counts[n.label] || 0) + 1;
+  return Object.keys(counts).sort((a,b) => counts[b] - counts[a] || (a < b ? -1 : a > b ? 1 : 0))[0];
+}
+
+async function initModels() {
+  try {
+    if (location.protocol === 'file:') throw new Error('Ouvrez cette page depuis http://localhost:8000, pas par double clic.');
+    const response = await fetch('./modele_gestes.json');
+    if (!response.ok) throw new Error('modele_gestes.json introuvable (HTTP ' + response.status + ').');
+    model = validateModel(await response.json());
+    const { FilesetResolver, HandLandmarker } = await import(BASE + '/vision_bundle.mjs');
+    const vision = await FilesetResolver.forVisionTasks(BASE + '/wasm');
+    detector = await HandLandmarker.createFromOptions(vision, {
+      baseOptions: { modelAssetPath: new URL('./hand_landmarker.task', location.href).href, delegate: 'CPU' },
+      runningMode: 'VIDEO', numHands: 1
+    });
+    serverStatus.textContent = '● Modèles IA prêts';
+    serverStatus.style.color = '#C9F7DF';
+    startCameraButton.disabled = false;
+  } catch (error) {
+    serverStatus.textContent = '● Chargement IA impossible';
+    serverStatus.style.color = '#FFC3C3';
+    gestureMessage.textContent = error.message || String(error);
+    cameraBadge.textContent = 'ERREUR';
+  }
+}
+
+function speak(text) {
+  if (!text || !('speechSynthesis' in window)) return;
+  // Ne pas faire transcrire la propre voix de synthèse de l'application.
+  if (recognition) return;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'fr-FR';
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+function resetGesture() {
+  candidate = ''; candidateSince = 0; announced = ''; latestMessage = '';
+  speakButton.disabled = true;
+}
+async function startCamera() {
+  if (cameraStarting || cameraStream || !detector) return;
+  cameraStarting = true;
+  const run = ++cameraRun;
+  startCameraButton.disabled = true;
+  cameraStatus.textContent = 'Autorisation de la caméra…';
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('La caméra nécessite HTTPS ou localhost.');
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}, audio:false
+    });
+    if (run !== cameraRun) { stream.getTracks().forEach(track=>track.stop()); return; }
+    cameraStream = stream;
+    video.srcObject = stream;
+    await video.play();
+    if (run !== cameraRun) return;
+    stream.getVideoTracks().forEach(track => track.addEventListener('ended', () => {
+      if (cameraStream === stream) stopCamera();
+    }));
+    video.style.display = 'block'; placeholder.style.display = 'none';
+    stopCameraButton.disabled = false;
+    cameraStatus.textContent = 'Caméra active'; cameraBadge.textContent = 'CAMÉRA ACTIVE';
+    cameraTimer = setInterval(sendFrame, 300);
+  } catch (error) {
+    if (run !== cameraRun) return;
+    stopCamera();
+    gestureMessage.textContent = "Impossible d’ouvrir la caméra : " + error.message;
+  } finally {
+    if (run === cameraRun) cameraStarting = false;
+  }
+}
+function stopCamera() {
+  ++cameraRun;
+  cameraStarting = false;
+  if (cameraTimer !== null) clearInterval(cameraTimer);
+  cameraTimer = null;
+  if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+  cameraStream = null;
+  video.srcObject = null; video.style.display = 'none'; placeholder.style.display = 'block';
+  startCameraButton.disabled = !detector; stopCameraButton.disabled = true;
+  cameraStatus.textContent = 'Caméra inactive'; cameraBadge.textContent = 'EN ATTENTE';
+  gestureLabel.textContent = 'En attente…'; gestureMessage.textContent = 'Le message associé apparaîtra ici.';
+  resetGesture();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function sendFrame() {
+  if (!cameraStream || video.readyState < 2 || !video.videoWidth) return;
+  try {
+    // L'effet miroir est uniquement visuel (CSS). Les pixels d'analyse ne sont pas inversés.
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const ts = Math.max(Math.floor(performance.now()), lastTimestamp + 1);
+    lastTimestamp = ts;
+    const result = detector.detectForVideo(canvas, ts);
+    const hand = result.landmarks?.[0];
+    const features = extractFeatures(hand, canvas.width, canvas.height);
+    if (!features) {
+      gestureLabel.textContent = hand ? 'Position invalide' : 'Aucune main';
+      gestureMessage.textContent = 'Présentez votre main devant la caméra.';
+      resetGesture();
+      return;
+    }
+    const code = predictKNN(features, model);
+    const [label, message] = GESTURES[code];
+    gestureLabel.textContent = label;
+    gestureMessage.textContent = message;
+    latestMessage = message;
+    speakButton.disabled = !('speechSynthesis' in window);
+    const now = performance.now();
+    if (code !== candidate) { candidate = code; candidateSince = now; }
+    else if (code !== announced && now - candidateSince >= STABLE_MS) {
+      announced = code;
+      saveHistory('geste', message);
+      speak(message);
+    }
+    cameraBadge.textContent = 'CAMÉRA ACTIVE';
+  } catch (error) {
+    cameraBadge.textContent = 'ERREUR';
+    gestureMessage.textContent = 'Erreur de reconnaissance : ' + error.message;
+    resetGesture();
+  }
+}
+startCameraButton.addEventListener('click', startCamera);
+stopCameraButton.addEventListener('click', stopCamera);
+speakButton.addEventListener('click', () => speak(latestMessage));
+
+// Historique local. Pas de SQLite ni d'envoi au serveur.
+const HISTORY_KEY = 'ishara-connecte.history.v1';
+const historyList = $('historyList'), historyStatus = $('historyStatus');
+let entries = [];
+let storageAvailable = true;
+function loadHistory() {
+  try {
+    const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    if (Array.isArray(data)) entries = data.filter(x => x && typeof x.content === 'string' &&
+      typeof x.created_at === 'string' && ['geste','voix'].includes(x.source)).slice(0,500);
+  } catch {
+    storageAvailable = false;
+    historyStatus.textContent = 'Stockage local indisponible : historique temporaire.';
+  }
+  renderHistory();
+}
+function persistHistory() {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(entries));
+    storageAvailable = true;
+    historyStatus.textContent = '';
+  } catch {
+    storageAvailable = false;
+    historyStatus.textContent = 'Historique non sauvegardé : stockage local indisponible.';
+  }
+}
+function saveHistory(source, content) {
+  const clean = String(content).trim().replace(/\s+/g, ' ').slice(0,1000);
+  if (!clean || !['geste','voix'].includes(source)) return;
+  entries.unshift({created_at:new Date().toISOString(), source, content:clean});
+  entries = entries.slice(0,500);
+  persistHistory(); renderHistory();
+}
+function renderHistory() {
+  historyList.replaceChildren();
+  if (!entries.length) { historyList.textContent = 'Aucun message enregistré.'; }
+  for (const item of entries) {
+    const entry = document.createElement('div'); entry.className = 'history-entry';
+    const date = document.createElement('small'), message = document.createElement('p');
+    date.textContent = new Date(item.created_at).toLocaleString('fr-FR') + ' · ' + item.source;
+    message.textContent = item.content;
+    entry.append(date, message); historyList.appendChild(entry);
+  }
+  $('exportHistory').disabled = $('clearHistory').disabled = !entries.length;
+}
+function csvCell(value) {
+  let text = String(value);
+  // Évite que les tableurs interprètent un message comme une formule.
+  if (/^[\s]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+$('exportHistory').addEventListener('click', () => {
+  if (!entries.length) return;
+  const csv = ['date_heure,type,message', ...entries.slice().reverse().map(x =>
+    [x.created_at,x.source,x.content].map(csvCell).join(','))].join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff', csv], {type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url; link.download = 'historique_ichara.csv';
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$('clearHistory').addEventListener('click', () => {
+  if (!confirm('Effacer tous les messages enregistrés dans ce navigateur ?')) return;
+  entries = []; persistHistory(); renderHistory();
+});
+window.addEventListener('storage', event => { if (event.key === HISTORY_KEY || event.key === null) { entries = []; loadHistory(); } });
+
+// Transcription : Web Speech API (la disponibilité et le traitement distant dépendent du navigateur).
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const startMicButton = $('startMic'), stopMicButton = $('stopMic');
+const micStatus = $('micStatus'), voiceOutput = $('voiceOutput');
+let recognition = null;
+if (!Recognition) {
+  startMicButton.disabled = true;
+  micStatus.textContent = 'Reconnaissance vocale non disponible dans ce navigateur. Essayez Chrome ou Edge.';
+}
+function finishMic(rec) {
+  if (recognition !== rec) return;
+  recognition = null;
+  startMicButton.disabled = !Recognition;
+  stopMicButton.disabled = true;
+}
+function startMicrophone() {
+  if (!Recognition || recognition) return;
+  if (!confirm('La transcription peut envoyer votre audio au service de reconnaissance du navigateur. Continuer ?')) return;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const rec = new Recognition();
+  recognition = rec;
+  rec.lang = 'fr-FR'; rec.continuous = true; rec.interimResults = true;
+  let finalText = '', failed = false;
+  const savedResults = new Set();
+  startMicButton.disabled = true; stopMicButton.disabled = false;
+  micStatus.textContent = 'Activation du microphone…'; voiceOutput.textContent = '';
+  rec.onstart = () => { if (recognition === rec) micStatus.textContent = 'Microphone actif — parlez en français.'; };
+  rec.onresult = event => {
+    if (recognition !== rec) return;
+    let partial = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const result = event.results[i];
+      const text = result[0].transcript.trim();
+      if (result.isFinal) {
+        if (text && !savedResults.has(i)) { savedResults.add(i); finalText += (finalText ? ' ' : '') + text; saveHistory('voix', text); }
+      } else partial += ' ' + text;
+    }
+    voiceOutput.textContent = (finalText + partial).trim();
+  };
+  rec.onerror = event => {
+    failed = true;
+    micStatus.textContent = 'Erreur de transcription : ' + event.error;
+    finishMic(rec);
+  };
+  rec.onend = () => {
+    if (!failed && recognition === rec) micStatus.textContent = 'Microphone arrêté';
+    finishMic(rec);
+  };
+  try { rec.start(); } catch (error) { micStatus.textContent = 'Microphone : ' + error.message; finishMic(rec); }
+}
+function stopMicrophone() {
+  if (!recognition) return;
+  micStatus.textContent = 'Finalisation de la transcription…';
+  try { recognition.stop(); } catch { finishMic(recognition); }
+}
+startMicButton.addEventListener('click', startMicrophone);
+stopMicButton.addEventListener('click', stopMicrophone);
+window.addEventListener('pagehide', () => { stopCamera(); if (recognition) recognition.abort(); });
+loadHistory();
+initModels();
+</script>
+</body>
+</html>
